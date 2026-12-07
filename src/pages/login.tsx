@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   Eye,
   EyeOff,
@@ -17,7 +17,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);

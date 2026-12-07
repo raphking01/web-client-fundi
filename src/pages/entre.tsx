@@ -2,7 +2,7 @@
    FUNDI — Application React complète (fichier unique)
    ============================================================ */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 /* ============================================================
    1. DONNÉES

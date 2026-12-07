@@ -108,7 +108,7 @@ export default function ServiceRequestFlow() {
       ? new Date(flow.scheduledDate).toISOString().slice(0, 16)
       : ""
   );
-  const [notes, setNotes] = useState(flow.notes ?? "");
+  const [notes] = useState(flow.notes ?? "");
   const [loading, setLoading] = useState(false);
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);

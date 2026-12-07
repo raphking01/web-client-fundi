@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { Fragment, useState, type ChangeEvent, type FormEvent } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 // @ts-expect-error authActions is JavaScript and has no declaration file.
@@ -26,9 +26,11 @@ function Register() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading } = useSelector((state) => state.auth);
+  const { loading } = useSelector(
+    (state: { auth: { loading: boolean } }) => state.auth
+  );
 
-  const [apiError, setApiError] = useState(null);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -38,7 +40,7 @@ function Register() {
     confirmPassword: "",
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -83,7 +85,7 @@ function Register() {
     setStep((s) => Math.max(s - 1, 1));
   };
 
-const handleSubmit = async (e) => {
+const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
   if (formData.password !== formData.confirmPassword) {
@@ -122,10 +124,11 @@ const handleSubmit = async (e) => {
 
   } catch (err) {
     console.error("Erreur inscription :", err);
+    const requestError = err as { message?: string; error?: string };
 
     setApiError(
-      err?.message ||
-      err?.error ||
+      requestError.message ||
+      requestError.error ||
       "Une erreur est survenue lors de l'inscription."
     );
   }
@@ -232,7 +235,7 @@ const handleSubmit = async (e) => {
             {/* STEPPER */}
             <div className="flex items-center justify-between mb-7">
               {steps.map((s, index) => (
-                <React.Fragment key={s.id}>
+                <Fragment key={s.id}>
                   <div className="flex flex-col items-center gap-2">
                     <div
                       className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition ${
@@ -260,7 +263,7 @@ const handleSubmit = async (e) => {
                       }`}
                     />
                   )}
-                </React.Fragment>
+                </Fragment>
               ))}
             </div>
 

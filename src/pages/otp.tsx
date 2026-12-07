@@ -144,7 +144,7 @@ function VerifyOTP({
       } else {
         await dispatch(
           verifyEmail({
-            userId: navigationState.userId,
+            userId: navigationState?.userId,
             otpCode,
           }),
         ).unwrap();
@@ -153,9 +153,13 @@ function VerifyOTP({
       setSuccess(true);
       onSuccess?.();
     } catch (err) {
+      const requestError = err as {
+        message?: string;
+        data?: { message?: string };
+      };
       const message =
-        err?.message ||
-        err?.data?.message ||
+        requestError.message ||
+        requestError.data?.message ||
         "Code invalide. Veuillez réessayer.";
       setError(message);
       setOtp([...EMPTY_OTP] as OTPDigits);
