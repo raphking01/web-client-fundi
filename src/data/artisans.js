@@ -1,0 +1,32 @@
+export const artisans = [
+  {
+    name: "Jean Patrick",
+    profession: "Plombier professionnel",
+    location: "Gombe, Kinshasa",
+    rating: "4.9",
+    jobs: "32 missions",
+    initials: "JP",
+    color: "bg-blue-100 text-blue-700",
+    online: true,
+  },
+  {
+    name: "David Mbuyi",
+    profession: "Électricien",
+    location: "Lingwala, Kinshasa",
+    rating: "4.8",
+    jobs: "24 missions",
+    initials: "DM",
+    color: "bg-orange-100 text-orange-700",
+    online: true,
+  },
+  {
+    name: "Sarah Kabeya",
+    profession: "Peintre en bâtiment",
+    location: "Ngaliema, Kinshasa",
+    rating: "4.7",
+    jobs: "18 missions",
+    initials: "SK",
+    color: "bg-purple-100 text-purple-700",
+    online: false,
+  },
+];
